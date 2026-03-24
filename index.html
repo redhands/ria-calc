@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>RIA 세금 감면 계산기</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="page">
+      <section class="hero">
+        <p class="eyebrow">RIA Tax Relief Calculator</p>
+        <h1>RIA 세금 감면 계산기</h1>
+        <p class="hero-copy">
+          기간별 입력값으로 양도세 산출액, 감면액, 최종 양도세를 빠르게 확인합니다.
+        </p>
+      </section>
+
+      <section class="panel notice-panel">
+        <div class="section-head">
+          <h2>안내</h2>
+        </div>
+        <ul class="notice-list">
+          <li>총 RIA 대상 매도금액 한도는 5,000만원입니다.</li>
+          <li>RIA 외 순매수는 양수, 순매도는 음수로 입력합니다.</li>
+          <li>본 MVP는 기간별 입력 기준 계산기이며, 만기 전 출금/해지 예외 판정은 포함하지 않습니다.</li>
+        </ul>
+      </section>
+
+      <section class="panel">
+        <div class="section-head">
+          <div>
+            <h2>기간별 입력</h2>
+            <p>단위는 모두 만원입니다.</p>
+          </div>
+          <div class="button-row">
+            <button id="load-example" type="button" class="btn btn-secondary">예시 데이터 불러오기</button>
+            <button id="reset-form" type="button" class="btn btn-ghost">초기화</button>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table class="input-table">
+            <thead>
+              <tr>
+                <th>기간</th>
+                <th>가중치</th>
+                <th>RIA 대상 매도금액</th>
+                <th>매도차액</th>
+                <th>RIA 외 순매수/순매도</th>
+              </tr>
+            </thead>
+            <tbody id="period-rows"></tbody>
+          </table>
+        </div>
+
+        <div class="totals">
+          <div class="total-item">
+            <span class="total-label">총 RIA 대상 매도금액</span>
+            <strong id="total-sell">0만원 / 5,000만원</strong>
+          </div>
+          <div class="total-item">
+            <span class="total-label">양도소득금액 합계</span>
+            <strong id="total-gain">0만원</strong>
+          </div>
+        </div>
+
+        <p id="validation-message" class="validation-message" aria-live="polite"></p>
+      </section>
+
+      <section class="summary-grid">
+        <article class="summary-card">
+          <span class="summary-label">양도세 산출액</span>
+          <strong id="tax-before" class="summary-value">0만원</strong>
+          <p class="summary-note">감면 적용 전 세액</p>
+        </article>
+
+        <article class="summary-card accent-card">
+          <span class="summary-label">감면액</span>
+          <strong id="tax-reduction" class="summary-value">0만원</strong>
+          <p class="summary-note">세금 기준 절감액</p>
+        </article>
+
+        <article class="summary-card">
+          <span class="summary-label">최종 양도세</span>
+          <strong id="tax-final" class="summary-value">0만원</strong>
+          <p class="summary-note">감면 적용 후 세액</p>
+        </article>
+      </section>
+
+      <section class="detail-grid">
+        <article class="panel detail-panel">
+          <div class="section-head">
+            <h2>내부 계산값</h2>
+          </div>
+          <dl class="detail-list">
+            <div>
+              <dt>가중 RIA 대상 매도금액 합계</dt>
+              <dd id="weighted-sell">0만원</dd>
+            </div>
+            <div>
+              <dt>가중 매도차액 합계</dt>
+              <dd id="weighted-gain">0만원</dd>
+            </div>
+            <div>
+              <dt>가중 RIA 외 순매수금액 합계</dt>
+              <dd id="weighted-net-buy">0만원</dd>
+            </div>
+            <div>
+              <dt>조정비율</dt>
+              <dd id="adjustment-ratio">0%</dd>
+            </div>
+            <div>
+              <dt>RIA 공제금액</dt>
+              <dd id="deduction-amount">0만원</dd>
+            </div>
+          </dl>
+        </article>
+
+        <article class="panel detail-panel">
+          <div class="section-head">
+            <h2>계산 과정</h2>
+          </div>
+          <ol id="formula-steps" class="formula-list"></ol>
+        </article>
+      </section>
+    </main>
+
+    <script src="./script.js"></script>
+  </body>
+</html>
